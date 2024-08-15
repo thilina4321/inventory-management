@@ -5,38 +5,14 @@ const projects = [
   {
     title: "Software Challenge",
     description:
-      "Our own project that we developed to organize a software challenge in every month.",
+      "Our own project that we developed to organize a software challenge every month.",
     imageUrl: "/software-challenge.png",
   },
   {
-    title: "Project Beta",
+    title: "Learning Platform",
     description:
-      "An innovative mobile application designed to streamline daily tasks.",
-    imageUrl: "https://picsum.photos/400/300?random=2",
-  },
-  {
-    title: "Project Gamma",
-    description:
-      "A cloud-based solution offering seamless integration and scalability.",
-    imageUrl: "https://picsum.photos/400/300?random=3",
-  },
-  {
-    title: "Project Delta",
-    description:
-      "A user-friendly e-commerce platform with robust security features.",
-    imageUrl: "https://picsum.photos/400/300?random=4",
-  },
-  {
-    title: "Project Epsilon",
-    description:
-      "A next-gen social networking app focused on privacy and connections.",
-    imageUrl: "https://picsum.photos/400/300?random=5",
-  },
-  {
-    title: "Project Zeta",
-    description:
-      "An advanced CRM tool that enhances customer relationships and sales.",
-    imageUrl: "https://picsum.photos/400/300?random=6",
+      "An innovative web application designed to provide better learning experience to students.",
+    imageUrl: "/learning-platform.png",
   },
 ];
 
@@ -53,16 +29,18 @@ const Projects = () => {
           {projects.map((project, index) => (
             <div
               key={index}
-              className="bg-white rounded-lg shadow-lg overflow-hidden"
+              className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col"
             >
-              <Image
-                src={project.imageUrl}
-                alt={project.title}
-                width={400}
-                height={300}
-                className="object-cover"
-              />
-              <div className="p-6">
+              <div className="relative w-full h-48">
+                <Image
+                  src={project.imageUrl}
+                  alt={project.title}
+                  layout="fill"
+                  objectFit="cover"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-6 flex-grow flex flex-col justify-end">
                 <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
                 <p className="text-gray-700 text-base leading-relaxed">
                   {project.description}

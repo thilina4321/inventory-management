@@ -14,8 +14,8 @@ const teamMembers = [
   },
   {
     name: "Sudhara Dananjaya",
-    role: "Co-Founder",
-    imageUrl: "https://picsum.photos/202",
+    role: "Co-Founder & COO",
+    imageUrl: "/sudhara.jpg",
   },
   {
     name: "Minol Prageesha",
@@ -43,8 +43,8 @@ const Team = () => {
               <Image
                 src={member.imageUrl}
                 alt={member.name}
-                width={192} // equivalent to w-48
-                height={192} // equivalent to h-48
+                width={200} // equivalent to w-48
+                height={200} // equivalent to h-48
                 className="mx-auto rounded-full object-cover shadow-lg"
               />
               <h3 className="text-2xl font-bold mt-6">{member.name}</h3>

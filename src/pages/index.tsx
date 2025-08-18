@@ -1,115 +1,276 @@
-import MetaComponent from "@/components/MetaComponent";
-import Link from "next/link";
+import React from 'react';
+import Link from 'next/link';
+import {
+  AlertTriangle,
+  TrendingUp,
+  Plus,
+  Eye,
+  Clock,
+  Users,
+} from 'lucide-react';
+import { Activity, Alert } from '@/utils/types';
+import { alerts, metrics, recentActivity } from '@/utils/data';
 
-/* eslint-disable react/no-unescaped-entities */
-const Home = () => {
+export default function Dashboard(): React.ReactElement {
+  // Mock data - in real app, this would come from API
+
+  const getColorClasses = (color: string) => {
+    const colors = {
+      blue: 'bg-blue-50 text-blue-700 border-blue-200',
+      red: 'bg-red-50 text-red-700 border-red-200',
+      green: 'bg-green-50 text-green-700 border-green-200',
+      purple: 'bg-purple-50 text-purple-700 border-purple-200',
+    };
+    return colors[color as keyof typeof colors] || colors.blue;
+  };
+
+  const getAlertSeverityColor = (severity: Alert['severity']) => {
+    switch (severity) {
+      case 'high':
+        return 'bg-red-50 border-red-200 text-red-800';
+      case 'medium':
+        return 'bg-amber-50 border-amber-200 text-amber-800';
+      case 'low':
+        return 'bg-yellow-50 border-yellow-200 text-yellow-800';
+      default:
+        return 'bg-gray-50 border-gray-200 text-gray-800';
+    }
+  };
+
+  const getActivityIcon = (type: Activity['type']) => {
+    switch (type) {
+      case 'product_added':
+        return <Plus className="w-4 h-4 text-green-600" />;
+      case 'stock_updated':
+        return <TrendingUp className="w-4 h-4 text-blue-600" />;
+      case 'low_stock':
+        return <AlertTriangle className="w-4 h-4 text-red-600" />;
+      case 'supplier_added':
+        return <Users className="w-4 h-4 text-purple-600" />;
+      default:
+        return <Clock className="w-4 h-4 text-gray-600" />;
+    }
+  };
+
   return (
-    <>
-      <MetaComponent title="Link Labs" />
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="border-b border-gray-200 pb-4">
+        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-gray-600 mt-1">
+          Overview of your inventory management system
+        </p>
+      </div>
 
-      <div className="container mx-auto p-4">
-        {/* Welcome Section */}
-        <section className="mb-12 text-center bg-gradient-to-r from-blue-900 via-purple-900 to-pink-900 text-white p-8 rounded-lg shadow-lg text-center mb-16 p-16">
-          <h2 className="text-5xl mb-8">Welcome to Link Labs</h2>
-          <p className="text-lg">
-            We are a dynamic software development team dedicated to crafting
-            innovative solutions tailored to your business needs.
-          </p>
-        </section>
+      {/* Quick Actions */}
+      <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          Quick Actions
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/products/new"
+            className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <Plus className="w-5 h-5 text-blue-600" />
+            </div>
+            <div>
+              <p className="font-medium text-gray-900">Add Product</p>
+              <p className="text-sm text-gray-500">Create new item</p>
+            </div>
+          </Link>
 
-        {/* About Us Section */}
-        <section className="mb-12">
-          <h3 className="text-3xl font-semibold mb-4">About Us</h3>
-          <p className="text-lg text-gray-700 leading-relaxed">
-            At Link Labs, we specialize in delivering top-notch software
-            solutions that drive success and empower businesses to achieve their
-            goals. Our team of experienced developers and designers are
-            passionate about creating cutting-edge applications, websites, and
-            platforms that meet the unique needs of our clients.
-          </p>
-          <p className="text-lg text-gray-700 leading-relaxed mt-4">
-            We believe in a collaborative approach, working closely with you to
-            understand your vision and turn it into a reality. Whether you're
-            looking to streamline your operations, enhance your online presence,
-            or develop a custom solution, Link Labs has the expertise to make it
-            happen.
-          </p>
-        </section>
+          <Link
+            href="/inventory"
+            className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            <div className="p-2 bg-green-100 rounded-lg">
+              <Eye className="w-5 h-5 text-green-600" />
+            </div>
+            <div>
+              <p className="font-medium text-gray-900">View Inventory</p>
+              <p className="text-sm text-gray-500">Check stock levels</p>
+            </div>
+          </Link>
 
-        {/* Services Section */}
-        <section className="mb-12">
-          <h3 className="text-3xl font-semibold mb-4">Our Services</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">
-                Custom Software Development
-              </h4>
-              <p className="text-gray-700">
-                Tailored software solutions designed to meet your unique
-                business needs. From concept to deployment, we handle every step
-                of the process.
-              </p>
+          <Link
+            href="/suppliers"
+            className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            <div className="p-2 bg-purple-100 rounded-lg">
+              <Users className="w-5 h-5 text-purple-600" />
             </div>
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">
-                Web & Mobile App Development
-              </h4>
-              <p className="text-gray-700">
-                Innovative and user-friendly web and mobile applications that
-                provide seamless experiences across devices.
-              </p>
+            <div>
+              <p className="font-medium text-gray-900">Manage Suppliers</p>
+              <p className="text-sm text-gray-500">Supplier information</p>
             </div>
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">UI/UX Design</h4>
-              <p className="text-gray-700">
-                Intuitive and visually appealing designs that ensure your
-                software is not only functional but also delightful to use.
-              </p>
+          </Link>
+
+          <Link
+            href="/reports"
+            className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            <div className="p-2 bg-amber-100 rounded-lg">
+              <TrendingUp className="w-5 h-5 text-amber-600" />
             </div>
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">Cloud Solutions</h4>
-              <p className="text-gray-700">
-                Scalable and secure cloud-based solutions that enable your
-                business to grow without limits.
-              </p>
+            <div>
+              <p className="font-medium text-gray-900">View Reports</p>
+              <p className="text-sm text-gray-500">Analytics & insights</p>
             </div>
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">DevOps & Automation</h4>
-              <p className="text-gray-700">
-                Streamline your development and deployment processes with our
-                expert DevOps and automation services.
-              </p>
-            </div>
-            <div className="p-6 bg-white shadow-lg rounded-lg">
-              <h4 className="text-2xl font-bold mb-2">Technical Consulting</h4>
-              <p className="text-gray-700">
-                Leverage our expertise to overcome technical challenges and make
-                informed decisions that drive success.
-              </p>
+          </Link>
+        </div>
+      </div>
+
+      {/* Metrics Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {metrics.map((metric, index) => (
+          <div
+            key={index}
+            className="bg-white rounded-lg border border-gray-200 p-6"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">
+                  {metric.title}
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-2">
+                  {metric.value}
+                </p>
+                <div className="flex items-center mt-2">
+                  <span
+                    className={`text-sm font-medium ${
+                      metric.trend === 'up'
+                        ? 'text-green-600'
+                        : metric.trend === 'down'
+                        ? 'text-red-600'
+                        : 'text-gray-600'
+                    }`}
+                  >
+                    {metric.change}
+                  </span>
+                  <span className="text-sm text-gray-500 ml-1">
+                    from last month
+                  </span>
+                </div>
+              </div>
+              <div
+                className={`p-3 rounded-lg border ${getColorClasses(
+                  metric.color
+                )}`}
+              >
+                <metric.icon className="w-6 h-6" />
+              </div>
             </div>
           </div>
-        </section>
-
-        {/* Call to Action Section */}
-        <section className="bg-gradient-to-r from-blue-900 via-purple-900 to-pink-900 text-white p-8 rounded-lg shadow-lg text-center">
-          <h3 className="text-3xl font-semibold mb-4">
-            Let's Build Something Amazing Together
-          </h3>
-          <p className="text-lg mb-6">
-            Ready to take your business to the next level? Contact us today to
-            discuss your project and discover how we can help you achieve your
-            goals.
-          </p>
-          <Link
-            href="/contact"
-            className="bg-white text-gray-800 font-bold py-2 px-4 rounded-full hover:bg-gray-200 transition"
-          >
-            Get in Touch
-          </Link>
-        </section>
+        ))}
       </div>
-    </>
-  );
-};
 
-export default Home;
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Inventory Alerts */}
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Inventory Alerts
+            </h2>
+            <Link
+              href="/inventory/alerts"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="space-y-3">
+            {alerts.map((alert) => (
+              <div
+                key={alert.id}
+                className={`p-4 rounded-lg border ${getAlertSeverityColor(
+                  alert.severity
+                )}`}
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium">{alert.product}</p>
+                    <p className="text-sm opacity-75">SKU: {alert.sku}</p>
+                    <p className="text-sm mt-1">
+                      {alert.type === 'out_of_stock'
+                        ? 'Out of stock'
+                        : `${alert.currentStock} units left (min: ${alert.minStock})`}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <span
+                      className={`px-2 py-1 rounded text-xs font-medium ${
+                        alert.severity === 'high'
+                          ? 'bg-red-100 text-red-800'
+                          : alert.severity === 'medium'
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-yellow-100 text-yellow-800'
+                      }`}
+                    >
+                      {alert.severity.toUpperCase()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Recent Activity
+            </h2>
+            <Link
+              href="/activity"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="space-y-4">
+            {recentActivity.map((activity) => (
+              <div key={activity.id} className="flex items-start gap-3">
+                <div className="p-2 bg-gray-100 rounded-lg">
+                  {getActivityIcon(activity.type)}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-900">
+                    {activity.title}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    {activity.description}
+                  </p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-xs text-gray-500">{activity.time}</p>
+                    <span className="text-xs text-gray-400">•</span>
+                    <p className="text-xs text-gray-500">{activity.user}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Charts Section (Placeholder) */}
+      <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          Inventory Trends
+        </h2>
+        <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300">
+          <div className="text-center">
+            <TrendingUp className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+            <p className="text-gray-500 font-medium">Charts Coming Soon</p>
+            <p className="text-sm text-gray-400">
+              Inventory trends and analytics will be displayed here
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
